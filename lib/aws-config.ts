@@ -2,8 +2,12 @@
 import { S3Client } from '@aws-sdk/client-s3'
 
 export function getBucketConfig() {
+  const bucketName = process.env.AWS_BUCKET_NAME
+  if (!bucketName) {
+    throw new Error('AWS_BUCKET_NAME is not configured. S3 file uploads will fail.')
+  }
   return {
-    bucketName: process.env.AWS_BUCKET_NAME || '',
+    bucketName,
     folderPrefix: process.env.AWS_FOLDER_PREFIX || ''
   }
 }
